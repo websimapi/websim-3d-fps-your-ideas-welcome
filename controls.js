@@ -89,37 +89,37 @@ export function updatePlayerMovement(controls, camera, delta) {
     direction.z = Number(moveForward) - Number(moveBackward);
     direction.x = Number(moveRight) - Number(moveLeft);
     direction.normalize(); // ensures consistent movement speed in all directions
-    
-    // Apply movement based on direction - previously inverted logic is now default
+
+    // Apply movement based on direction
     if (moveForward || moveBackward) {
-        velocity.z = -direction.z * playerSpeed; // Z movement is forward/backward
+        velocity.z = direction.z * playerSpeed; // Z movement is forward/backward
     } else {
         velocity.z = 0;
     }
 
     if (moveLeft || moveRight) {
-        velocity.x = -direction.x * playerSpeed; // X movement is left/right (strafe)
+        velocity.x = direction.x * playerSpeed; // X movement is left/right (strafe)
     } else {
         velocity.x = 0;
     }
-    
+
     // Apply gravity
     velocity.y -= 0.01;
-    
+
     // Move the camera using controls built-in methods
     controls.moveRight(velocity.x); // Strafe left/right
     controls.moveForward(velocity.z); // Move forward/backward
-    
+
     // Apply vertical velocity separately (jumping/gravity)
     camera.position.y += velocity.y;
-    
+
     // Ground check
     if (camera.position.y < 1.6) {
         velocity.y = 0;
         camera.position.y = 1.6;
         canJump = true;
     }
-    
+
     return { velocity }; // Return velocity for potential collision checks
 }
 
