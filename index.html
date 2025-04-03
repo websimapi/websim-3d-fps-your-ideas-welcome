@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D FPS - Your Ideas Welcome!</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="hud">
+            <div id="health-bar">
+                <div id="health-fill"></div>
+            </div>
+            <div id="ammo">Ammo: 30</div>
+            <div id="score">Score: 0</div>
+            <div id="weapon-info">Pistol</div>
+        </div>
+        <div id="crosshair">+</div>
+        <div id="title-overlay">
+            <h1>3D FPS PROTOTYPE</h1>
+            <p>I'll add your ideas if its funny and good</p>
+            <p>Press SPACE to start</p>
+            <button id="open-settings" class="menu-button">Settings</button>
+        </div>
+        <div id="weapon-model"></div>
+        <div id="comments-section" class="hidden">
+            <h2>Got a cool idea?</h2>
+            <textarea id="idea-input" placeholder="Share your game ideas here..."></textarea>
+            <button id="submit-idea">Submit</button>
+            <button id="close-idea">Close</button>
+        </div>
+        <div id="game-over" class="hidden">
+            <h2>Game Over</h2>
+            <p>Your Score: <span id="final-score">0</span></p>
+            <button id="restart-button">Play Again</button>
+            <button id="open-comments">Share Ideas</button>
+            <button id="open-settings-gameover" class="menu-button">Settings</button>
+        </div>
+        <div id="settings-menu" class="hidden">
+            <h2>Settings</h2>
+            <div class="settings-row">
+                <label for="sensitivity-slider">Mouse Sensitivity: <span id="sensitivity-value">20</span></label>
+                <input type="range" id="sensitivity-slider" min="1" max="100" value="20">
+            </div>
+            <div class="settings-row">
+                <label for="inverted-controls">Fix Inverted Controls:</label>
+                <input type="checkbox" id="inverted-controls">
+            </div>
+            <div class="button-row">
+                <button id="apply-settings">Apply</button>
+                <button id="close-settings">Close</button>
+            </div>
+        </div>
+        <div id="video-player" class="hidden">
+            <div id="video-container">
+                <video id="tv-video" controls>
+                    <source src="/i am going to take snaps from snapchat and burn them onto a dvd (1).mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <button id="close-video">Close</button>
+            </div>
+        </div>
+        <div id="poster-dialog" class="hidden">
+            <div id="poster-content">
+                <h2>MISSING</h2>
+                <h3>SARAH</h3>
+                <p>Last seen: 11/29/63</p>
+                <p>If found, please contact authorities immediately.</p>
+                <p>Reward offered for information leading to her return.</p>
+                <button id="close-poster">Close</button>
+            </div>
+        </div>
+    </div>
+    
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.152.2/examples/jsm/"
+        }
+    }
+    </script>
+    <script type="module" src="game.js"></script>
+    <script type="module" src="ui-handlers.js"></script>
+    <script type="module" src="house.js"></script>
+    <script type="module" src="video-player.js"></script>
+    <script type="module" src="weapons.js"></script>
+    <script type="module" src="missing-poster.js"></script>
+    <script type="module" src="interactions.js"></script>
+    <script type="module" src="controls.js"></script>
+    <script type="module" src="settings-menu.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
